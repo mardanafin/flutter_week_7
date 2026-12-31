@@ -26,7 +26,7 @@ class DatabaseHelper {
   // 4. Membuat tabel otomatis saat database pertama kali terbentuk
   Future<void> _createDB(Database db, int version) async {
     await db.execute('''
-      CREATE TABLE products (
+      CREATE TABLE produk (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nama TEXT NOT NULL,
         harga REAL NOT NULL,
@@ -35,12 +35,12 @@ class DatabaseHelper {
     ''');
 
     await db.execute('''
-      CREATE TABLE transactions (
+      CREATE TABLE transaksi (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        created_at TEXT NOT NULL,
-        total_amount REAL NOT NULL,
-        pay_amount REAL NOT NULL,
-        change_amount REAL NOT NULL
+        tanggal TEXT NOT NULL,
+        total_belanja REAL NOT NULL,
+        uang_bayar REAL NOT NULL,
+        kembalian REAL NOT NULL
       )
     ''');
   }

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sesi_5/colors.dart';
 import 'package:flutter_sesi_5/komponen/card_products.dart';
+import 'package:flutter_sesi_5/models/product_model.dart';
 import 'package:flutter_sesi_5/pages/checkout.dart';
+import 'package:flutter_sesi_5/providers/cart_provider.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_sesi_5/komponen/daftar_produk.dart';
+import 'package:provider/provider.dart';
 
 class CashierPage extends StatefulWidget {
   const new({super.key});
@@ -105,7 +108,24 @@ class _CashierPageState extends State<CashierPage> {
                     harga: produk.harga,
                     gambar: produk.gambar,
                     jumlah: _jumlahPerKartu[index] ?? 0,
-                    onTambah: () => _ubahJumlahKartu(index, 1),
+                    onTambah: () {
+                      _ubahJumlahKartu(index, 1);
+
+                      final itemProduk = Product(
+                        id: index,
+                        nama: produk.nama,
+                        harga: produk.harga.toDouble(),
+                        stok: 1,
+                      );
+
+                      context.read<CartProvider>().addToCart(itemProduk);
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('${produk.nama} masuk keranjang!'),
+                        ),
+                      );
+                    },
                     onKurang: () => _ubahJumlahKartu(index, -1),
                   );
                 },

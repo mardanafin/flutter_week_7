@@ -1,26 +1,26 @@
 class TransactionModel {
   final int? id;
-  final String createdAt;
-  final double totalAmount;
-  final double payAmount;
-  final double changeAmount;
+  final String tanggal;
+  final double totalBelanja;
+  final double uangBayar;
+  final double kembalian;
 
   TransactionModel({
     this.id,
-    required this.createdAt,
-    required this.totalAmount,
-    required this.payAmount,
-    required this.changeAmount,
+    required this.tanggal,
+    required this.totalBelanja,
+    required this.uangBayar,
+    required this.kembalian,
   });
 
   // Object Dart -> Map (dipakai saat menyimpan ke SQLite)
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'created_at': createdAt,
-      'total_amount': totalAmount,
-      'pay_amount': payAmount,
-      'change_amount': changeAmount,
+      'tanggal': tanggal,
+      'total_belanja': totalBelanja,
+      'uang_bayar': uangBayar,
+      'kembalian': kembalian,
     };
   }
 
@@ -28,10 +28,10 @@ class TransactionModel {
   factory TransactionModel.fromMap(Map<String, dynamic> map) {
     return TransactionModel(
       id: map['id'],
-      createdAt: map['created_at'],
-      totalAmount: (map['total_amount'] as num).toDouble(),
-      payAmount: (map['pay_amount'] as num).toDouble(),
-      changeAmount: (map['change_amount'] as num).toDouble(),
+      tanggal: map['tanggal'],
+      totalBelanja: (map['total_belanja'] as num).toDouble(),
+      uangBayar: (map['uang_bayar'] as num).toDouble(),
+      kembalian: (map['kembalian'] as num).toDouble(),
     );
   }
 }
